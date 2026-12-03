@@ -20,3 +20,4 @@ uv pip install --python .venv/bin/python -r requirements.lock
 
 - [Лабораторная работа 1. Карточки SOC](lab-1.md)
 - [Лабораторная работа 2. Инференс модели](lab-2.md)
+- [Лабораторная работа 3. SHAP группы 21](lab-3.md)

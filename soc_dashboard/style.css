@@ -205,3 +205,15 @@ body { font-family: Arial, sans-serif; }
     grid-template-rows: auto 88px minmax(520px, 1fr);
   }
 }
+
+.shap-screen { padding: 12px 16px 24px; display: grid; gap: 16px; }
+.shap-screen .shap-toolbar { grid-template-columns: 1fr minmax(240px, 320px); }
+.shap-screen .shap-charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.shap-screen .shap-charts .panel { height: 325px; }
+.shap-screen > .md-para { margin: 0; min-width: 0; }
+.shap-screen .taipy-table td { white-space: normal; overflow-wrap: anywhere; max-width: 40vw; }
+@media (max-width: 1050px) {
+  .shap-screen .shap-charts { grid-template-columns: 1fr; }
+  .shap-screen .shap-toolbar { display: flex; flex-wrap: wrap; }
+  .shap-screen .shap-toolbar .filters { min-width: 240px; }
+}

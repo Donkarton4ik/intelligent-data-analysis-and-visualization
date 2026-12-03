@@ -5,11 +5,11 @@ import json
 
 import pandas as pd
 from taipy.gui import Gui, notify
-from . import cards, inference
+from . import cards, inference, shap_view
 from .data import ALL, date_limits, model_cards, raw_card, soc_cards
 from .ml import metadata
 
-navigation = [('/cards', 'Инциденты SOC'), ('/inference', 'Инференс модели')]
+navigation = [('/cards', 'Инциденты SOC'), ('/inference', 'Инференс модели'), ('/shap', 'Почему так? · SHAP')]
 chart_config = {'displayModeBar':False,'responsive':True,'displaylogo':False}
 soc_sources = [ALL, *sorted(soc_cards()['Источник инцидента'].unique())]
 soc_criticalities = [ALL, *sorted(soc_cards()['Критичность'].unique())]
@@ -67,6 +67,16 @@ def update(state, values):
     with state:
         for name,value in values.items():
             setattr(state,name,value)
+
+
+shap_options = shap_view.OPTIONS
+shap_group = shap_view.importance()
+globals().update(shap_view.selected(shap_options[0][0]))
+
+
+def on_shap_card(state, var_name, value):
+    if value in shap_view.CARDS:
+        update(state, shap_view.selected(value))
 
 
 def check_dates(start,end):
@@ -188,7 +198,7 @@ ROOT_PAGE = '''<|part|class_name=header|
 |>
 '''
 # Taipy получает глобальные переменные и обработчики из контекста этого модуля.
-gui = Gui(pages={'/': ROOT_PAGE, 'cards': cards.PAGE, 'inference': inference.PAGE}, css_file='style.css')
+gui = Gui(pages={'/': ROOT_PAGE, 'cards': cards.PAGE, 'inference': inference.PAGE, 'shap': shap_view.PAGE}, css_file='style.css')
 
 
 def create_gui():
