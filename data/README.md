@@ -33,3 +33,15 @@ ln -s '../ИАиВД_Материалы/3.6_Пр_Интеграция_ML/iavd_ml
 
 Команда пересчитает прогнозы и метрики и сохранит обученную модель
 локально в `artifacts/own_model/model.joblib`.
+
+## Воспроизведение набора SHAP
+
+Готовый срез группы 21 хранится в `artifacts/shap_group_21.json`. Для повторной
+сборки из архива курса выполните из корня проекта в WSL.
+
+```bash
+.venv/bin/python -m soc_dashboard.prepare_shap '../ИАиВД_Материалы/3.7_Пр_XAI/IAVD_3.7_ML_team.zip'
+```
+
+Скрипт выбирает `team = 21` в `cards_practice.csv` и связывает `shap_cards.csv`
+с `cards_raw.parquet` по `EntityId`.
