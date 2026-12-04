@@ -36,12 +36,14 @@ ln -s '../ИАиВД_Материалы/3.6_Пр_Интеграция_ML/iavd_ml
 
 ## Воспроизведение набора SHAP
 
-Готовый срез группы 21 хранится в `artifacts/shap_group_21.json`. Для повторной
-сборки из архива курса выполните из корня проекта в WSL.
+В `artifacts/shap_group_21.json` лежат карточки набора №21 и значения их расчётных признаков.
+В `artifacts/shap_practice_importance.json` — топ-5 признаков по среднему модулю SHAP
+на всех 320 карточках практикума. Для повторной сборки выполните команду из корня проекта.
 
 ```bash
 .venv/bin/python -m soc_dashboard.prepare_shap '../ИАиВД_Материалы/3.7_Пр_XAI/IAVD_3.7_ML_team.zip'
 ```
 
 Скрипт выбирает `team = 21` в `cards_practice.csv` и связывает `shap_cards.csv`
-с `cards_raw.parquet` по `EntityId`.
+с `cards_raw.parquet` по `EntityId`. Частоту правила берёт из карты частот
+учебной модели `lgbm_gate1__v001`. Для общего рейтинга использует все строки `shap_cards.csv`.

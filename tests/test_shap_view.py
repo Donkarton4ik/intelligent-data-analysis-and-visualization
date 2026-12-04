@@ -20,6 +20,29 @@ def test_group_21_scores_and_sources():
         steps = result["shap_waterfall"].data[0]
         assert math.fsum(steps.x[:-1]) == pytest.approx(score)
         assert len(result["shap_local"].data[0].x) == 10
-        assert set(result["shap_evidence"]["Исходное поле"]) <= row["fields"].keys()
+        for sources in result["shap_evidence"]["Исходные поля"]:
+            assert set(sources.split(", ")) <= row["fields"].keys()
         assert (result["shap_decision"] == "Инцидент") == (row["outcome"] in ("TP", "FP"))
         assert (row["fields"]["Вердикт"] == "Решён") == (row["outcome"] in ("TP", "FN"))
+
+
+def test_engineered_values_show_units_and_distinguish_zero_from_missing():
+    fn = shap_view.selected("519966")["shap_evidence"].set_index("Признак")
+    fp = shap_view.selected("522976")["shap_evidence"].set_index("Признак")
+    assert fn.loc["Задержка создания", "Значение признака"] == "4 с"
+    assert fn.loc["Задержка создания", "Исходные поля"] == "Создан, Время последнего события"
+    assert fn.loc["Доля частных IP источника", "Значение признака"] == "Нет данных"
+    assert fp.loc["Доля частных IP источника", "Значение признака"] == "0 %"
+    assert fp.loc["Задержка создания", "Значение признака"] == "-42 с"
+
+
+def test_importance_compares_group_and_practice_on_the_same_scale():
+    group, practice = shap_view.importance()
+    group_bars, = group.data
+    practice_bars, = practice.data
+    assert len(group_bars.x) == len(practice_bars.x) == 5
+    assert group_bars.y[-1] == "Доля частных IP источника"
+    assert shap_view.PRACTICE_IMPORTANCE["count"] == 320
+    assert practice_bars.y[-1] == "Хост источника"
+    assert practice_bars.x[-1] == pytest.approx(1.0514077247391582)
+    assert group.layout.xaxis.range == practice.layout.xaxis.range

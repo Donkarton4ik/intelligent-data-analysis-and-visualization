@@ -114,6 +114,17 @@
       "dst": null,
       "Hostname Цели": "\\contract9067.dl.lan\\contract9067",
       "Hostname атакующего": "\\contract9067.dl.lan\\contract9067"
+    },
+    "engineered": {
+      "create_lag_s": 4.0,
+      "event_duration_s": 6.0,
+      "event_age_days": 0.00011574074074074075,
+      "cmd_entropy": 0,
+      "cmd_flags": 0,
+      "src_is_private": null,
+      "dst_external_count": 0,
+      "freq_Наименование": 0.0,
+      "len_Значение Инцидента (группировка)": 5
     }
   },
   {
@@ -231,6 +242,17 @@
       "dst": null,
       "Hostname Цели": "\\contract9075.dl.lan\\contract9075",
       "Hostname атакующего": "\\contract9075.dl.lan\\contract9075"
+    },
+    "engineered": {
+      "create_lag_s": 7.0,
+      "event_duration_s": 2.0,
+      "event_age_days": 0.00010416666666666667,
+      "cmd_entropy": 0,
+      "cmd_flags": 0,
+      "src_is_private": null,
+      "dst_external_count": 0,
+      "freq_Наименование": 0.0,
+      "len_Значение Инцидента (группировка)": 5
     }
   },
   {
@@ -348,6 +370,17 @@
       "dst": null,
       "Hostname Цели": null,
       "Hostname атакующего": null
+    },
+    "engineered": {
+      "create_lag_s": null,
+      "event_duration_s": null,
+      "event_age_days": null,
+      "cmd_entropy": 0,
+      "cmd_flags": 0,
+      "src_is_private": null,
+      "dst_external_count": 0,
+      "freq_Наименование": 0.022222222222222223,
+      "len_Значение Инцидента (группировка)": 0
     }
   },
   {
@@ -428,7 +461,7 @@
       "src": 0.124118102169202,
       "dst": 1.160951003175715,
       "Hostname Цели": 1.6591389844100388,
-      "Hostname атакующего": 2.339381133724717
+      "Hostname атакующего": 2.3393811337247175
     },
     "fields": {
       "Наименование": "GL_IDS_S02_High_Number_Of_Attacks",
@@ -465,6 +498,17 @@
       "dst": "[\"188.187.3.15\", \"188.187.3.15\", \"188.187.3.15\"]",
       "Hostname Цели": "188.187.3.15\\\\",
       "Hostname атакующего": "92.118.39.237\\\\"
+    },
+    "engineered": {
+      "create_lag_s": -42.0,
+      "event_duration_s": 0.0,
+      "event_age_days": -0.0004861111111111111,
+      "cmd_entropy": -0.0,
+      "cmd_flags": 0,
+      "src_is_private": 0.0,
+      "dst_external_count": 3,
+      "freq_Наименование": 0.003377237419790611,
+      "len_Значение Инцидента (группировка)": 2
     }
   },
   {
@@ -582,6 +626,17 @@
       "dst": null,
       "Hostname Цели": "\\morozow-a2.iaivd.lan\\morozow-a2",
       "Hostname атакующего": "\\morozow-a2.iaivd.lan\\morozow-a2"
+    },
+    "engineered": {
+      "create_lag_s": 13.0,
+      "event_duration_s": 30.0,
+      "event_age_days": 0.0004976851851851852,
+      "cmd_entropy": 4.679323438491591,
+      "cmd_flags": 2,
+      "src_is_private": null,
+      "dst_external_count": 0,
+      "freq_Наименование": 0.029787234042553193,
+      "len_Значение Инцидента (группировка)": 5
     }
   },
   {
@@ -699,6 +754,17 @@
       "dst": null,
       "Hostname Цели": "\\grassman-ea.iaivd.lan\\grassman-ea",
       "Hostname атакующего": "\\grassman-ea.iaivd.lan\\grassman-ea"
+    },
+    "engineered": {
+      "create_lag_s": 8.0,
+      "event_duration_s": 146.0,
+      "event_age_days": 0.0017824074074074075,
+      "cmd_entropy": 4.2641250897965195,
+      "cmd_flags": 1,
+      "src_is_private": null,
+      "dst_external_count": 0,
+      "freq_Наименование": 0.016143194866599122,
+      "len_Значение Инцидента (группировка)": 4
     }
   },
   {
@@ -816,6 +882,17 @@
       "dst": "[\"192.168.33.31\", \"192.168.100.76\", \"192.168.100.76\"]",
       "Hostname Цели": "192.168.33.31\\srvksmge01.iaivd.lan\\srvksmge01",
       "Hostname атакующего": "198.55.98.249\\\\"
+    },
+    "engineered": {
+      "create_lag_s": 606.0,
+      "event_duration_s": 0.0,
+      "event_age_days": 0.007013888888888889,
+      "cmd_entropy": 0,
+      "cmd_flags": 0,
+      "src_is_private": 0.0,
+      "dst_external_count": 0,
+      "freq_Наименование": 0.07382640999662277,
+      "len_Значение Инцидента (группировка)": 4
     }
   },
   {
@@ -933,6 +1010,17 @@
       "dst": "[\"188.187.3.15\", \"188.187.3.15\", \"188.187.3.15\"]",
       "Hostname Цели": "188.187.3.15\\\\",
       "Hostname атакующего": "197.220.93.100\\\\|20.118.217.143\\\\"
+    },
+    "engineered": {
+      "create_lag_s": -36.0,
+      "event_duration_s": 1452.0,
+      "event_age_days": 0.01638888888888889,
+      "cmd_entropy": 1.9219280948873623,
+      "cmd_flags": 0,
+      "src_is_private": 0.0,
+      "dst_external_count": 3,
+      "freq_Наименование": 0.005876393110435664,
+      "len_Значение Инцидента (группировка)": 2
     }
   }
 ]

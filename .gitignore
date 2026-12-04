@@ -30,3 +30,4 @@ __pycache__/
 !/artifacts/own_model/metadata.json
 !/artifacts/own_model/predictions.parquet
 !/artifacts/shap_group_21.json
+!/artifacts/shap_practice_importance.json

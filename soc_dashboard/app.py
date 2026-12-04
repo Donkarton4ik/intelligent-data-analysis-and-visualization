@@ -9,7 +9,7 @@ from . import cards, inference, shap_view
 from .data import ALL, date_limits, model_cards, raw_card, soc_cards
 from .ml import metadata
 
-navigation = [('/cards', 'Инциденты SOC'), ('/inference', 'Инференс модели'), ('/shap', 'Почему так? · SHAP')]
+navigation = [('/cards', 'Инциденты SOC'), ('/inference', 'Инференс модели'), ('/shap', 'SHAP')]
 chart_config = {'displayModeBar':False,'responsive':True,'displaylogo':False}
 soc_sources = [ALL, *sorted(soc_cards()['Источник инцидента'].unique())]
 soc_criticalities = [ALL, *sorted(soc_cards()['Критичность'].unique())]
@@ -70,7 +70,7 @@ def update(state, values):
 
 
 shap_options = shap_view.OPTIONS
-shap_group = shap_view.importance()
+shap_group, shap_practice = shap_view.importance()
 globals().update(shap_view.selected(shap_options[0][0]))
 
 
